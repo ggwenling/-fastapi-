@@ -1,0 +1,13 @@
+alembic
+asyncpg
+fastapi
+uvicorn[standard]
+sqlmodel
+pydantic-settings
+python-dotenv
+PyJWT
+passlib[bcrypt]
+argon2-cffi
+redis
+upstash-redis
+httpx

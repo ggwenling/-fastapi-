@@ -1,0 +1,21 @@
+-- =====================================================================
+-- 会员卡 member_cards / member_transactions 模拟数据
+-- 数据来源：前端 my-vue-admin /equipment 页面 mock (POST /member)
+-- 表结构：src/MemberCards/model.py, src/MemberTransactions/model.py
+--
+-- 字段映射（前端 mock → 数据库）：
+--   memberCardNumber   → card_number
+--   cardType           → care_type        (普通卡/VIP卡/季卡, max 5)
+--   issueDate          → issue_date       (TIMESTAMP)
+--   holderName         → holder_name      (max 4)
+--   holderPhone        → holder_phone     (11 位)
+--   cardBalance        → card_balance     NUMERIC(8,2)
+--   validUntil         → valid_until      (TIMESTAMP)
+--   transactionDate    → transaction_data (TIMESTAMP)
+--   transactionAmount  → transaction_amount
+--   transactionType    → transaction_type (max 10)
+--   —                  → order_id         FK → charge_orders.order_id
+--
+-- 推荐执行方式（会自动处理订单外键依赖）：
+--   python scripts/seed_member_mock_data.py
+-- =====================================================================
