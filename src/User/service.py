@@ -76,15 +76,13 @@ class userService:
             return wrong_password()
 
 
-    async def delete_user(self,user_name:str,session:AsyncSession):
-        user = await self.get_user_by_username(user_name,session)
+    async def delete_user(self, user_id: int, session: AsyncSession):
+        user = await self.get_user_by_id(user_id, session)
         if user is None:
             return not_found("该用户不存在")
-        else:
-            await session.delete(user)
-            await session.commit()
-            await session.refresh(user)
-            return user
+        await session.delete(user)
+        await session.commit()
+        return user
 
     async def update_user(self,user_id:int,data:UserUpdate,session:AsyncSession):
         update_data = data.model_dump()

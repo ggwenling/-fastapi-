@@ -60,16 +60,11 @@ async def api_check():
     headers = {"Authorization": f"Bearer {token}"}
 
     async with httpx.AsyncClient(base_url="http://127.0.0.1:8000", timeout=30) as client:
-        list_res = await client.post(
-            "/charge/orders/list",
+        list_res = await client.get(
+            "/charge/orders",
             headers=headers,
-            json={
-                "order_id": None,
+            params={
                 "status": 0,
-                "pile_code": None,
-                "name": None,
-                "start_time": None,
-                "end_time": None,
             },
         )
         print(f"[api] list status={list_res.status_code}")

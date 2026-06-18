@@ -18,8 +18,9 @@ def add_middleware(app:FastAPI):
     )
     @app.middleware("http")
     async def auth_middleware(request:Request,call_next):
-        public_path = ["/users/create","/users/login"]
-        if request.url.path in public_path:
+        if request.url.path == "/users/login":
+            return await call_next(request)
+        if request.url.path == "/users" and request.method == "POST":
             return await call_next(request)
         token = request.headers.get("Authorization")
         # 放行浏览器的跨域预检请求
